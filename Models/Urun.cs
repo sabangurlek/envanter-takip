@@ -26,7 +26,6 @@ namespace ZimmetTakip.Models
         [MaxLength(100)]
         public string? Model { get; set; }
 
-        [Column(TypeName = "decimal(18,2)")]
         public decimal AlisFiyati { get; set; }
 
         public UrunDurum Durum { get; set; } = UrunDurum.Depoda;

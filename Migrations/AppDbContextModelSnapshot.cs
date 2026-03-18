@@ -2,8 +2,8 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using ZimmetTakip.Data;
 
 #nullable disable
@@ -18,33 +18,33 @@ namespace ZimmetTakip.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "10.0.5")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("ZimmetTakip.Models.Kategori", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Ad")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<bool>("AktifMi")
-                        .HasColumnType("bit");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Ikon")
                         .IsRequired()
                         .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                        .HasColumnType("character varying(10)");
 
                     b.Property<DateTime>("OlusturmaTarihi")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
@@ -57,7 +57,7 @@ namespace ZimmetTakip.Migrations
                             Ad = "Bilgisayar",
                             AktifMi = true,
                             Ikon = "💻",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -65,7 +65,7 @@ namespace ZimmetTakip.Migrations
                             Ad = "Telefon",
                             AktifMi = true,
                             Ikon = "📱",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -73,7 +73,7 @@ namespace ZimmetTakip.Migrations
                             Ad = "Monitör",
                             AktifMi = true,
                             Ikon = "🖥️",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -81,7 +81,7 @@ namespace ZimmetTakip.Migrations
                             Ad = "Yazıcı",
                             AktifMi = true,
                             Ikon = "🖨️",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -89,7 +89,7 @@ namespace ZimmetTakip.Migrations
                             Ad = "Diğer",
                             AktifMi = true,
                             Ikon = "📦",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -97,40 +97,40 @@ namespace ZimmetTakip.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("AdSoyad")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<bool>("AktifMi")
-                        .HasColumnType("bit");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Departman")
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<DateTime>("OlusturmaTarihi")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("Rol")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<string>("SifreHash")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Telefon")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("character varying(20)");
 
                     b.HasKey("Id");
 
@@ -144,7 +144,7 @@ namespace ZimmetTakip.Migrations
                             AktifMi = true,
                             Departman = "Bilgi İşlem",
                             Email = "admin@zimmet.com",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Rol = 1,
                             SifreHash = "$2a$11$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"
                         },
@@ -155,7 +155,7 @@ namespace ZimmetTakip.Migrations
                             AktifMi = true,
                             Departman = "Muhasebe",
                             Email = "ahmet@zimmet.com",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Rol = 2,
                             SifreHash = "$2a$11$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"
                         },
@@ -166,7 +166,7 @@ namespace ZimmetTakip.Migrations
                             AktifMi = true,
                             Departman = "İnsan Kaynakları",
                             Email = "ayse@zimmet.com",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Rol = 2,
                             SifreHash = "$2a$11$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"
                         });
@@ -176,48 +176,48 @@ namespace ZimmetTakip.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Ad")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<bool>("AktifMi")
-                        .HasColumnType("bit");
+                        .HasColumnType("boolean");
 
                     b.Property<decimal>("AlisFiyati")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("numeric");
 
                     b.Property<DateTime>("AlisTarihi")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Barkod")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("character varying(50)");
 
                     b.Property<int>("Durum")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("KategoriId")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Marka")
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("Model")
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<DateTime>("OlusturmaTarihi")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("SeriNo")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
 
@@ -232,12 +232,12 @@ namespace ZimmetTakip.Migrations
                             Ad = "Dell Laptop",
                             AktifMi = true,
                             AlisFiyati = 25000m,
-                            AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Durum = 2,
                             KategoriId = 1,
                             Marka = "Dell",
                             Model = "Latitude 5520",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             SeriNo = "DL-001"
                         },
                         new
@@ -246,12 +246,12 @@ namespace ZimmetTakip.Migrations
                             Ad = "iPhone 14",
                             AktifMi = true,
                             AlisFiyati = 35000m,
-                            AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Durum = 2,
                             KategoriId = 2,
                             Marka = "Apple",
                             Model = "iPhone 14",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             SeriNo = "IP-001"
                         },
                         new
@@ -260,12 +260,12 @@ namespace ZimmetTakip.Migrations
                             Ad = "Samsung Monitör",
                             AktifMi = true,
                             AlisFiyati = 12000m,
-                            AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Durum = 1,
                             KategoriId = 3,
                             Marka = "Samsung",
                             Model = "27 inch 4K",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             SeriNo = "SM-001"
                         },
                         new
@@ -274,12 +274,12 @@ namespace ZimmetTakip.Migrations
                             Ad = "HP Yazıcı",
                             AktifMi = true,
                             AlisFiyati = 8000m,
-                            AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Durum = 1,
                             KategoriId = 4,
                             Marka = "HP",
                             Model = "LaserJet Pro",
-                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             SeriNo = "HP-001"
                         });
                 });
@@ -288,34 +288,34 @@ namespace ZimmetTakip.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("Durum")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<DateTime?>("IadeTarihi")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("ImzaAlindi")
-                        .HasColumnType("bit");
+                        .HasColumnType("boolean");
 
                     b.Property<int>("KullaniciId")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Notlar")
                         .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("character varying(500)");
 
                     b.Property<int>("UrunId")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("VerenId")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("ZimmetTarihi")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
@@ -337,7 +337,7 @@ namespace ZimmetTakip.Migrations
                             Notlar = "Muhasebe departmanı için",
                             UrunId = 1,
                             VerenId = 1,
-                            ZimmetTarihi = new DateTime(2024, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            ZimmetTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -348,7 +348,7 @@ namespace ZimmetTakip.Migrations
                             Notlar = "IK departmanı için",
                             UrunId = 2,
                             VerenId = 1,
-                            ZimmetTarihi = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            ZimmetTarihi = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -356,29 +356,29 @@ namespace ZimmetTakip.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Eylem")
                         .IsRequired()
                         .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("character varying(200)");
 
                     b.Property<string>("Notlar")
                         .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("character varying(500)");
 
                     b.Property<DateTime>("Tarih")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("YapanKullanici")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("character varying(100)");
 
                     b.Property<int>("ZimmetId")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 

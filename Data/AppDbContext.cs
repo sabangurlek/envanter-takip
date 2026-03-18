@@ -60,7 +60,7 @@ namespace ZimmetTakip.Data
          Rol = KullaniciRol.Admin,
          Departman = "Bilgi İşlem",
          AktifMi = true,
-         OlusturmaTarihi = new DateTime(2024, 1, 1)
+         OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc)
      },
      new Kullanici
      {
@@ -71,7 +71,7 @@ namespace ZimmetTakip.Data
          Rol = KullaniciRol.Personel,
          Departman = "Muhasebe",
          AktifMi = true,
-         OlusturmaTarihi = new DateTime(2024, 1, 1)
+         OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc)
      },
      new Kullanici
      {
@@ -82,28 +82,28 @@ namespace ZimmetTakip.Data
          Rol = KullaniciRol.Personel,
          Departman = "İnsan Kaynakları",
          AktifMi = true,
-         OlusturmaTarihi = new DateTime(2024, 1, 1)
+         OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc)
      }
  );
 
             modelBuilder.Entity<Kategori>().HasData(
-                new Kategori { Id = 1, Ad = "Bilgisayar", Ikon = "💻", AktifMi = true, OlusturmaTarihi = new DateTime(2024, 1, 1) },
-                new Kategori { Id = 2, Ad = "Telefon", Ikon = "📱", AktifMi = true, OlusturmaTarihi = new DateTime(2024, 1, 1) },
-                new Kategori { Id = 3, Ad = "Monitör", Ikon = "🖥️", AktifMi = true, OlusturmaTarihi = new DateTime(2024, 1, 1) },
-                new Kategori { Id = 4, Ad = "Yazıcı", Ikon = "🖨️", AktifMi = true, OlusturmaTarihi = new DateTime(2024, 1, 1) },
-                new Kategori { Id = 5, Ad = "Diğer", Ikon = "📦", AktifMi = true, OlusturmaTarihi = new DateTime(2024, 1, 1) }
+                new Kategori { Id = 1, Ad = "Bilgisayar", Ikon = "💻", AktifMi = true, OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
+                new Kategori { Id = 2, Ad = "Telefon", Ikon = "📱", AktifMi = true, OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
+                new Kategori { Id = 3, Ad = "Monitör", Ikon = "🖥️", AktifMi = true, OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
+                new Kategori { Id = 4, Ad = "Yazıcı", Ikon = "🖨️", AktifMi = true, OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
+                new Kategori { Id = 5, Ad = "Diğer", Ikon = "📦", AktifMi = true, OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) }
             );
 
             modelBuilder.Entity<Urun>().HasData(
-                new Urun { Id = 1, Ad = "Dell Laptop", SeriNo = "DL-001", Marka = "Dell", Model = "Latitude 5520", AlisFiyati = 25000, KategoriId = 1, Durum = UrunDurum.Zimmetli, AlisTarihi = new DateTime(2024, 1, 1), OlusturmaTarihi = new DateTime(2024, 1, 1), AktifMi = true },
-                new Urun { Id = 2, Ad = "iPhone 14", SeriNo = "IP-001", Marka = "Apple", Model = "iPhone 14", AlisFiyati = 35000, KategoriId = 2, Durum = UrunDurum.Zimmetli, AlisTarihi = new DateTime(2024, 1, 1), OlusturmaTarihi = new DateTime(2024, 1, 1), AktifMi = true },
-                new Urun { Id = 3, Ad = "Samsung Monitör", SeriNo = "SM-001", Marka = "Samsung", Model = "27 inch 4K", AlisFiyati = 12000, KategoriId = 3, Durum = UrunDurum.Depoda, AlisTarihi = new DateTime(2024, 1, 1), OlusturmaTarihi = new DateTime(2024, 1, 1), AktifMi = true },
-                new Urun { Id = 4, Ad = "HP Yazıcı", SeriNo = "HP-001", Marka = "HP", Model = "LaserJet Pro", AlisFiyati = 8000, KategoriId = 4, Durum = UrunDurum.Depoda, AlisTarihi = new DateTime(2024, 1, 1), OlusturmaTarihi = new DateTime(2024, 1, 1), AktifMi = true }
+                new Urun { Id = 1, Ad = "Dell Laptop", SeriNo = "DL-001", Marka = "Dell", Model = "Latitude 5520", AlisFiyati = 25000, KategoriId = 1, Durum = UrunDurum.Zimmetli, AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc), OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc), AktifMi = true },
+                new Urun { Id = 2, Ad = "iPhone 14", SeriNo = "IP-001", Marka = "Apple", Model = "iPhone 14", AlisFiyati = 35000, KategoriId = 2, Durum = UrunDurum.Zimmetli, AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc), OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc), AktifMi = true },
+                new Urun { Id = 3, Ad = "Samsung Monitör", SeriNo = "SM-001", Marka = "Samsung", Model = "27 inch 4K", AlisFiyati = 12000, KategoriId = 3, Durum = UrunDurum.Depoda, AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc), OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc), AktifMi = true },
+                new Urun { Id = 4, Ad = "HP Yazıcı", SeriNo = "HP-001", Marka = "HP", Model = "LaserJet Pro", AlisFiyati = 8000, KategoriId = 4, Durum = UrunDurum.Depoda, AlisTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc), OlusturmaTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc), AktifMi = true }
             );
 
             modelBuilder.Entity<Zimmet>().HasData(
-                new Zimmet { Id = 1, UrunId = 1, KullaniciId = 2, VerenId = 1, Durum = ZimmetDurum.Aktif, ZimmetTarihi = new DateTime(2024, 1, 15), Notlar = "Muhasebe departmanı için", ImzaAlindi = true },
-                new Zimmet { Id = 2, UrunId = 2, KullaniciId = 3, VerenId = 1, Durum = ZimmetDurum.Aktif, ZimmetTarihi = new DateTime(2024, 2, 1), Notlar = "IK departmanı için", ImzaAlindi = true }
+                new Zimmet { Id = 1, UrunId = 1, KullaniciId = 2, VerenId = 1, Durum = ZimmetDurum.Aktif, ZimmetTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc), Notlar = "Muhasebe departmanı için", ImzaAlindi = true },
+                new Zimmet { Id = 2, UrunId = 2, KullaniciId = 3, VerenId = 1, Durum = ZimmetDurum.Aktif, ZimmetTarihi = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc), Notlar = "IK departmanı için", ImzaAlindi = true }
             );
         }
     }

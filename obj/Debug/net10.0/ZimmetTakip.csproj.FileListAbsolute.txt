@@ -206,7 +206,6 @@ C:\Project\ZimmetTakip\ZimmetTakip\obj\Debug\net10.0\staticwebassets.build.json.
 C:\Project\ZimmetTakip\ZimmetTakip\obj\Debug\net10.0\staticwebassets.development.json
 C:\Project\ZimmetTakip\ZimmetTakip\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\Project\ZimmetTakip\ZimmetTakip\obj\Debug\net10.0\swae.build.ex.cache
-C:\Project\ZimmetTakip\ZimmetTakip\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Project\ZimmetTakip\ZimmetTakip\obj\Debug\net10.0\ZimmetTa.DCBF64FA.Up2Date
 C:\Project\ZimmetTakip\ZimmetTakip\obj\Debug\net10.0\ZimmetTakip.dll
 C:\Project\ZimmetTakip\ZimmetTakip\obj\Debug\net10.0\refint\ZimmetTakip.dll

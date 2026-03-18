@@ -18,16 +18,10 @@ builder.Services.AddOpenApi();
 // DbContext — geliþtirmede SQL Server, production'da PostgreSQL
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
-if (builder.Environment.IsDevelopment())
-{
-    builder.Services.AddDbContext<AppDbContext>(options =>
-        options.UseSqlServer(connectionString));
-}
-else
-{
+
     builder.Services.AddDbContext<AppDbContext>(options =>
         options.UseNpgsql(connectionString));
-}
+
 
 // Repositories
 builder.Services.AddScoped<IUrunRepository, UrunRepository>();
