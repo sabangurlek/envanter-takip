@@ -1,0 +1,6 @@
+@ZimmetTakip_HostAddress = http://localhost:5138
+
+GET {{ZimmetTakip_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
